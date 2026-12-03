@@ -1,0 +1,451 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Casa di Pirandello · Aurea IA</title><style>
+@font-face{font-family:Manrope;src:url('assets/font-3.ttf');font-weight:400}
+@font-face{font-family:Manrope;src:url('assets/font-4.ttf');font-weight:500}
+@font-face{font-family:Manrope;src:url('assets/font-5.ttf');font-weight:600}
+@font-face{font-family:Manrope;src:url('assets/font-6.ttf');font-weight:700}
+@font-face{font-family:Cormorant;src:url('assets/font-1.ttf');font-weight:500}
+@font-face{font-family:Cormorant;src:url('assets/font-2.ttf');font-weight:600}
+@font-face{font-family:"Plex Mono";src:url('assets/ibm-plex-mono-400-latin.woff2') format('woff2');font-weight:400}
+@font-face{font-family:"Plex Mono";src:url('assets/ibm-plex-mono-500-latin.woff2') format('woff2');font-weight:500}
+:root{--ivory:#F6F5F1;--ink:#14161A;--slate:#4A505E;--mute:#8E96A6;--blue:#162A4C;--brick:#8C3B2B;--dark:#0D0F12;--platinum:#D4D8E0;--line:#D9D6CC;--paper:#FFFFFF}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--dark)}
+body{font-family:Manrope,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;background:var(--ivory);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .28s ease}
+.export .slide{transition:none}
+.dark{background:var(--dark);color:var(--ivory)}
+p,blockquote,dl,dd,ul{margin:0}
+h1,h2,h3{margin:0;font-weight:600}
+em{font-family:Cormorant,Georgia,serif;font-style:normal;font-weight:600;font-size:1.08em}
+.mono{font-family:"Plex Mono",Consolas,monospace}
+.label{font:500 15px/1.35 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.small{font-size:20px;line-height:1.45;color:var(--slate)}
+.lead{font-size:30px;line-height:1.42}
+.chip{display:inline-flex;align-items:center;gap:12px;font:500 15px/1 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px}
+.chip::before{content:"";width:6px;height:6px;background:currentColor;flex:none}
+blockquote{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:38px;line-height:1.24;color:var(--ink)}
+mark{background:#E4DAC0;color:inherit;padding:0 3px}
+
+.hd{position:absolute;left:96px;right:96px;top:64px;z-index:3}
+.kicker{display:flex;align-items:center;gap:16px;font:500 15px/1 "Plex Mono",Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);margin-bottom:28px}
+.kn{color:var(--blue)}
+.kt::before{content:"";display:inline-block;width:32px;height:1px;background:currentColor;opacity:.45;vertical-align:middle;margin-right:16px}
+.hd-meta{margin-left:auto;color:var(--blue)}
+.hd h1{font-size:60px;line-height:1.06;letter-spacing:-.028em;max-width:1480px}
+.hd.col-l{right:1016px}
+.hd.col-r{left:976px}
+.hd.col-r h1{font-size:50px}
+.dark .kicker{color:var(--platinum)}.dark .kn{color:var(--ivory)}
+
+.ft{position:absolute;left:96px;right:96px;bottom:44px;display:flex;align-items:center;gap:32px;font:500 14px/1 "Plex Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);z-index:4}
+.ft-brand{flex:1}
+.prog{display:flex;gap:6px}
+.prog i{display:block;width:26px;height:3px;background:#D2CEC3}
+.prog i.done{background:var(--mute)}
+.prog i.on{background:var(--blue)}
+.ft-n{min-width:84px;text-align:right;color:var(--ink)}
+.ft.col-l{right:1016px}
+.ft.col-r{left:976px}
+.dark .ft{color:var(--platinum)}.dark .ft-n{color:var(--ivory)}.dark .prog i{background:rgba(212,216,224,.22)}.dark .prog i.done{background:rgba(212,216,224,.55)}.dark .prog i.on{background:var(--ivory)}
+
+.cover-img{position:absolute;top:0;left:-10%;width:110%;height:100%;object-fit:cover;object-position:left center}
+.shade-cover{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,18,0) 32%,rgba(13,15,18,.6) 46%,rgba(13,15,18,.96) 58%,#0D0F12 70%)}
+.cover-col{position:absolute;left:1016px;right:96px;top:96px;bottom:132px;display:flex;flex-direction:column}
+.lockup{display:flex;align-items:center;gap:18px;font-size:26px;font-weight:600;letter-spacing:-.01em}
+.lk-sep{width:1px;height:22px;background:rgba(212,216,224,.5)}
+.lk-org{color:var(--platinum);font-weight:500}
+.cover-col .tag{margin-top:auto;align-self:flex-start;border:1px solid rgba(212,216,224,.55);color:var(--platinum)}
+.display{font-size:64px;line-height:1.04;letter-spacing:-.032em;margin-top:28px}
+.cover-col .lead{margin-top:30px;color:#E9EAEE;font-size:28px}
+.disclosure{margin-top:28px;padding-top:24px;border-top:1px solid rgba(212,216,224,.22);font-size:21px;line-height:1.5;color:var(--platinum)}
+.meta3{display:grid;grid-template-columns:1fr 1.3fr .8fr;gap:24px;margin-top:30px;padding-top:24px;border-top:1px solid rgba(212,216,224,.22)}
+.meta3 dt{font:500 14px/1 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.meta3 dd{font-size:19px;line-height:1.35;color:var(--ivory)}
+.credit{position:absolute;left:96px;bottom:108px;z-index:3;color:var(--platinum);background:rgba(13,15,18,.74)}
+
+.panel-r{position:absolute;left:1000px;top:0;width:920px;height:1080px;object-fit:cover}
+.copy-l{position:absolute;left:96px;width:808px;top:290px}
+.q{font-size:34px;line-height:1.28;font-weight:600;letter-spacing:-.014em;margin-bottom:36px}
+.cmp-row{display:grid;grid-template-columns:210px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.cmp-k{font:500 15px/1.5 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);padding-top:5px}
+.cmp-row b{display:block;font-size:26px;font-weight:600;margin-bottom:6px}
+.cmp-row p{font-size:22px;line-height:1.4;color:var(--slate)}
+.cmp-row.hi{background:var(--blue);color:var(--ivory);border-top-color:var(--blue);padding:24px;margin:0 -24px}
+.cmp-row.hi .cmp-k{color:var(--platinum)}.cmp-row.hi p{color:#DCE1EA}
+.access{display:grid;grid-template-columns:210px 1fr;gap:24px;margin-top:36px}
+.access p{font-size:21px;line-height:1.48;color:var(--slate)}
+.img-chip{position:absolute;left:1040px;bottom:44px;background:var(--ivory);color:var(--blue);z-index:3}
+
+.img-l{position:absolute;left:0;top:0;width:880px;height:1080px;object-fit:cover;object-position:55% center}
+.img-l-shade{position:absolute;left:0;top:0;width:880px;height:1080px;background:linear-gradient(180deg,rgba(13,15,18,0) 64%,rgba(13,15,18,.7) 100%)}
+.img-cap{position:absolute;left:56px;bottom:44px;color:var(--ivory);z-index:3}
+.steps{position:absolute;left:976px;right:96px;top:282px}
+.stp{display:grid;grid-template-columns:232px 1fr;gap:32px;padding:22px 0;border-top:1px solid var(--line)}
+.stp:nth-of-type(3){border-bottom:1px solid var(--line)}
+.thumb{height:150px;overflow:hidden;background:#E6E2D9;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.dark{background:var(--dark)}.thumb.dark img{object-fit:contain}
+.thumb.reg img{object-position:right}
+.thumb.page img{object-position:50% 20%}
+.stp .label{color:var(--blue);margin-bottom:8px}
+.stp h2{font-size:27px;margin-bottom:6px}
+.stp p{font-size:20px;line-height:1.42;color:var(--slate)}
+.steps .small{margin-top:18px}
+
+.demo-grid{position:absolute;left:96px;right:96px;top:250px;bottom:124px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.gen{background:var(--blue);color:var(--ivory);padding:38px 44px;display:flex;flex-direction:column}
+.gen .label{color:var(--platinum)}
+.gen h2{font-size:27px;margin:14px 0 20px}
+.chip.inv{align-self:flex-start;background:var(--ivory);color:var(--blue)}
+.gen .spoken{font-size:30px;line-height:1.5;margin-top:26px}
+.gen .small{margin-top:auto;color:#B9C1CF}
+.auth{border-top:3px solid var(--blue);padding-top:34px;display:flex;flex-direction:column}
+.auth h2{font-size:27px;margin:14px 0 18px}
+.ref{margin-top:22px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.ref b{font-size:24px;font-weight:600;color:var(--blue)}
+.ref .mono{font-size:18px;font-weight:500;letter-spacing:.06em;color:var(--blue)}
+.ref-sub{flex-basis:100%;font-size:17px;color:var(--slate)}
+.fax{margin-top:20px;background:var(--paper);border:1px solid var(--line);padding:14px 0}
+.fax .crop{position:relative;overflow:hidden;aspect-ratio:5.17}
+.fax .crop img{position:absolute;left:-12.5%;width:125%;top:0;transform:translateY(-20.2%)}
+
+.pipe{position:absolute;left:96px;right:96px;top:290px;display:grid;grid-template-columns:1fr 64px 1.1fr 64px 1.3fr 64px 1.1fr;align-items:center}
+.node{background:var(--paper);border:1px solid var(--line);padding:28px 26px;height:300px;display:flex;flex-direction:column}
+.node .label{color:var(--blue)}
+.node h2{font-size:27px;margin:18px 0 10px}
+.node p{font-size:21px;line-height:1.42;color:var(--slate)}
+.node .code{margin-top:auto;font:500 15px/1.35 "Plex Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.node.gate{background:var(--blue);border-color:var(--blue);color:var(--ivory);height:356px}
+.node.gate .label,.node.gate .code{color:var(--platinum)}
+.node.gate .num{font-size:104px;font-weight:600;letter-spacing:-.045em;line-height:1;margin:16px 0 10px}
+.node.gate p{color:#DCE1EA}
+.conn{position:relative;height:1px;background:var(--slate);margin:0 12px}
+.conn::after{content:"";position:absolute;right:-1px;top:-5px;border-left:9px solid var(--slate);border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+.proof{position:absolute;left:96px;right:96px;top:704px;display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof blockquote{font-size:36px}
+.guar{position:absolute;left:96px;right:96px;top:858px;display:grid;grid-template-columns:240px 1fr 1fr;gap:32px}
+.guar b{display:block;font-size:22px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.guar p{font-size:20px;line-height:1.45;color:var(--slate)}
+
+.oq{position:absolute;left:96px;top:244px;max-width:1300px;font-size:32px;line-height:1.3;font-weight:600;letter-spacing:-.012em}
+.rf{position:absolute;left:96px;right:96px;top:372px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.rf-voice{background:#EFE6E0;border-left:4px solid var(--brick);padding:32px 40px}
+.rf-voice .label{color:var(--brick)}
+.chip.brick{background:var(--brick);color:var(--ivory);margin:20px 0 22px}
+.rf-voice .spoken{font-size:28px;line-height:1.48}
+.rf-voice .small{margin-top:22px}
+.rf-proof h2{font-size:27px;margin-bottom:6px}
+.chk{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.chk span{font:500 18px/1.5 "Plex Mono",Consolas,monospace;color:var(--brick)}
+.chk p{font-size:22px;line-height:1.42}
+.nowrap{white-space:nowrap}
+.test{margin-top:22px;border:1px solid var(--brick);padding:20px 22px}
+.test .label{color:var(--brick)}
+.test p{font-size:21px;line-height:1.45;margin-top:8px;color:var(--brick)}
+.rf-note{position:absolute;left:96px;right:96px;bottom:116px;padding-top:18px;border-top:1px solid var(--line);font-size:21px;color:var(--slate)}
+
+.band{position:absolute;left:0;right:0;top:220px;height:230px;overflow:hidden;background:var(--dark)}
+.band img{position:absolute;top:0;left:-16%;width:116%;height:100%;object-fit:cover;object-position:50% 47%;filter:brightness(.55)}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,18,.94) 0%,rgba(13,15,18,.66) 32%,rgba(13,15,18,0) 64%)}
+.band-fig{position:absolute;left:96px;top:50%;transform:translateY(-50%);z-index:2;display:flex;align-items:baseline;gap:40px;color:var(--ivory)}
+.band-fig strong{font-size:88px;font-weight:600;letter-spacing:-.035em;line-height:1}
+.band-fig span{font:500 17px/1 "Plex Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--platinum)}
+.st-cols{position:absolute;left:96px;right:96px;top:500px;display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.st-cols h2{font:500 15px/1.3 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);padding-bottom:14px;border-bottom:2px solid var(--blue)}
+.st-cols h2.ghost{color:var(--slate);border-bottom:1px dashed var(--slate)}
+.st-cols ul{padding:0;list-style:none}
+.st-cols li{font-size:22px;line-height:1.4;padding:12px 0;border-bottom:1px solid var(--line)}
+.gov{position:absolute;left:96px;right:96px;bottom:110px;display:grid;grid-template-columns:240px 1fr;gap:32px;padding-top:20px;border-top:1.5px solid var(--ink)}
+.gov b{font:500 15px/1.45 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.gov p{font-size:20px;line-height:1.5}
+
+.rv-intro{position:absolute;left:96px;right:96px;top:236px;display:flex;justify-content:space-between;align-items:flex-end;gap:64px}
+.rv-intro p{font-size:26px;line-height:1.42;max-width:1040px}
+.rv-intro .rv-rule{font-size:21px;line-height:1.4;color:var(--blue);border-left:3px solid var(--blue);padding-left:20px;white-space:nowrap}
+.sheet{position:absolute;left:96px;right:96px;top:372px;background:var(--paper);border:1px solid var(--line);padding:0 36px}
+.sheet-hd{display:flex;align-items:center;padding:24px 0;border-bottom:1.5px solid var(--ink)}
+.sheet-hd h2{flex:1;font-size:24px}
+.cols3,.boxes{display:grid;grid-template-columns:repeat(3,150px);justify-items:center}
+.cols3 span{font:500 15px/1 "Plex Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.crit{display:flex;align-items:center;gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.crit:last-child{border-bottom:0}
+.crit-n{width:40px;font:500 18px/1 "Plex Mono",Consolas,monospace;color:var(--blue)}
+.crit .t{flex:1}
+.crit h3{font-size:26px;margin-bottom:6px}
+.crit p{font-size:21px;color:var(--slate)}
+.box{display:block;width:26px;height:26px;border:1.5px solid var(--ink)}
+.dec{position:absolute;left:96px;right:96px;top:812px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.dec .label{color:var(--blue);margin-bottom:10px}
+.dec p{font-size:22px;line-height:1.45}
+
+.rm{position:absolute;left:96px;width:808px;top:282px}
+.rm-h{font:500 15px/1.3 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.ph{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.ph .label{color:var(--blue);padding-top:7px}
+.ph h3{font-size:26px;margin-bottom:6px}
+.ph p{font-size:21px;line-height:1.42;color:var(--slate)}
+.rm-note{padding-top:20px;border-top:1.5px solid var(--ink);font-size:20px;line-height:1.5;color:var(--slate)}
+
+.close-img{object-position:center}
+.close-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,18,.2) 18%,rgba(13,15,18,.84) 46%,#0D0F12 64%),linear-gradient(180deg,rgba(13,15,18,.92),rgba(13,15,18,0) 34%)}
+.closing .hd h1{color:var(--ivory)}
+.cl{position:absolute;left:1040px;right:96px;top:300px}
+.cl .lead{font-size:26px;line-height:1.45;color:#E9EAEE}
+.asks{margin-top:30px;border-top:1px solid rgba(212,216,224,.22)}
+.ask,.refc{display:grid;grid-template-columns:64px 1fr;gap:12px}
+.ask{padding:20px 0;border-bottom:1px solid rgba(212,216,224,.22)}
+.dark .label{color:var(--platinum)}
+.ask .label,.refc .label{padding-top:6px}
+.ask h3{font-size:24px;margin-bottom:6px}
+.ask p{font-size:20px;line-height:1.45;color:var(--platinum)}
+.refc{margin-top:24px}
+.refc b{display:block;font-size:21px;margin-bottom:4px}
+.refc span{display:block;font-size:19px;line-height:1.45;color:var(--platinum)}
+.guard{margin-top:26px;font:500 14px/1.6 "Plex Mono",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--platinum)}
+
+.nav{position:fixed;right:24px;bottom:20px;z-index:10;display:flex;gap:6px;opacity:0;transition:opacity .3s}
+body.ui .nav{opacity:1}
+.nav button{height:36px;min-width:40px;padding:0 12px;background:rgba(13,15,18,.8);color:var(--ivory);border:1px solid rgba(212,216,224,.35);font:500 13px/1 "Plex Mono",Consolas,monospace;letter-spacing:.1em;cursor:pointer}
+.nav button:focus-visible{outline:2px solid var(--platinum);outline-offset:2px}
+body.idle{cursor:none}
+#black{position:fixed;inset:0;z-index:20;background:#000;display:none}
+body.blank #black{display:block}
+body.overview .slide{opacity:1;visibility:visible;transition:transform .32s ease;cursor:pointer;outline:1px solid rgba(212,216,224,.18)}
+body.overview .slide.active{outline:8px solid var(--ivory)}
+.export .nav{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{background:#fff}#viewport{position:static;overflow:visible}#deck{position:static;transform:none!important;height:auto}.slide{position:relative;opacity:1;visibility:visible;break-after:page}.nav,#black{display:none}}
+
+.meta3{grid-template-columns:1.6fr .7fr}
+.cap-ed{position:absolute;z-index:3;margin:0;font:500 15px/1.3 Manrope,Arial,sans-serif;letter-spacing:.03em;color:rgba(246,245,241,.74);text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.cap-cover{left:96px;bottom:92px}
+.cap-panel{left:1040px;bottom:40px}
+.cap-band{left:96px;bottom:16px}
+.cover-full{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.shade-full{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,18,0) 44%,rgba(13,15,18,.7) 53%,rgba(13,15,18,.96) 61%,#0D0F12 69%),linear-gradient(0deg,rgba(13,15,18,.86) 0,rgba(13,15,18,0) 24%)}
+.route-band{position:absolute;left:0;right:0;top:236px;height:300px;overflow:hidden;background:var(--dark)}
+.route-band img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.route-band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,15,18,.55),rgba(13,15,18,0) 38%);pointer-events:none}
+.route{position:absolute;left:96px;right:96px;top:590px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.rt{border-top:2px solid var(--line);padding-top:22px}
+.rt.hi{border-top-color:var(--blue)}
+.rt .label{color:var(--blue)}
+.rt h2{font-size:28px;margin:12px 0 10px}
+.rt p{font-size:21px;line-height:1.45;color:var(--slate)}
+.care-band{height:230px}
+.route.care{top:510px}
+.gov2{position:absolute;left:96px;right:96px;bottom:110px;border-top:1.5px solid var(--ink)}
+.gv{display:grid;grid-template-columns:240px 1fr;gap:32px;padding:18px 0;border-bottom:1px solid var(--line)}
+.gv:last-child{border-bottom:0}
+.gv b{font:500 15px/1.45 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.gv p{font-size:20px;line-height:1.5}
+.shots{position:absolute;left:96px;right:96px;top:250px;display:grid;grid-template-columns:repeat(3,1fr);gap:72px}
+.shot .frame{position:relative;height:410px;overflow:hidden;background:var(--dark);border:1px solid var(--line)}
+.arr{position:absolute;top:205px;width:36px;height:1px;background:var(--slate)}
+.arr::after{content:"";position:absolute;right:-1px;top:-5px;border-left:9px solid var(--slate);border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+.arr.a1{left:546px}.arr.a2{left:1146px}
+.frame.reg img{position:absolute;right:0;top:-83px;width:998px;max-width:none}
+.frame.por img{display:block;height:100%;margin:0 auto}
+.frame.src{background:var(--paper)}
+.frame.src .pg{position:absolute;left:-60px;top:-24px;width:640px}
+.frame.src .pg img{display:block;width:100%}
+.frame.src .hl{position:absolute;background:rgba(228,218,192,.55);mix-blend-mode:multiply;outline:2px solid var(--blue);outline-offset:4px}
+.shot .label{color:var(--blue);margin-top:26px}
+.shot h2{font-size:28px;margin:10px 0 8px}
+.shot p{font-size:21px;line-height:1.45;color:var(--slate)}
+.shots-note{position:absolute;left:96px;right:96px;bottom:116px;padding-top:16px;border-top:1px solid var(--line);font-size:19px;color:var(--slate)}
+.pipe.sm{top:236px}
+.pipe.sm .node{height:236px;padding:24px}
+.pipe.sm .node h2{margin:12px 0 8px}
+.pipe.sm .node.gate{height:276px}
+.pipe.sm .node.gate .num{font-size:80px;margin:10px 0 6px}
+.fd{position:absolute;left:96px;right:96px;top:580px;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+.fd .rf-voice{padding:28px 36px}
+.fd .rf-voice .rf-q{margin:14px 0 0;font:500 20px/1.35 Manrope,sans-serif;color:var(--ink)}
+.fd .rf-voice .spoken{font-size:22px;margin-top:12px}
+.rf-test{margin-top:18px;padding-top:14px;border-top:1px solid rgba(140,59,43,.3);font-size:18px;line-height:1.45;color:var(--brick)}
+.rf-test .mono{font-size:16px}
+.fd-r{border-top:1px solid var(--line)}
+.two{position:absolute;left:96px;right:96px;top:244px;display:grid;grid-template-columns:1fr 1fr;column-gap:112px;align-items:stretch}
+.col-h{font:500 15px/1.3 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);padding-bottom:14px;border-bottom:2px solid var(--blue)}
+.cr{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.cr .label,.phs .label{color:var(--blue);padding-top:6px}
+.cr h3,.phs h3{font-size:24px;margin-bottom:6px}
+.cr p,.phs p{font-size:19px;line-height:1.42;color:var(--slate)}
+.phs .ph{padding:16px 0;border-top:0;border-bottom:1px solid var(--line)}
+.dur{margin-left:14px;font:500 14px/1 "Plex Mono",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);vertical-align:3px}
+.prop,.scal{margin-top:24px;padding:22px 28px}
+.prop{background:var(--blue);color:var(--ivory)}
+.prop .label{color:var(--platinum)}
+.scal{background:#ECEAE2;border-top:2px solid #162A4C}
+.scal .label{color:var(--blue)}
+.prop p,.scal p{font-size:20px;line-height:1.45;margin-top:10px}
+.close-vig{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,18,0) 46%,rgba(13,15,18,.78) 54%,rgba(13,15,18,.96) 60%,#0D0F12 66%),linear-gradient(0deg,rgba(13,15,18,.86) 0,rgba(13,15,18,0) 24%)}
+.hd.cl-hd{left:1040px}
+.hd.cl-hd h1{font-size:68px;line-height:1.02;color:var(--ivory)}
+.closing .cl.refs{top:292px}
+.closing .role{max-width:22em;margin:0;font-size:24px;line-height:1.4;color:#E9EAEE}
+.ref-co{margin-top:32px;border-top:1px solid rgba(212,216,224,.28)}
+.ref-co div{padding:18px 0;border-bottom:1px solid rgba(212,216,224,.16)}
+.ref-co b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ivory)}
+.ref-co span{display:block;margin-top:4px;font-size:17px;line-height:1.4;color:var(--platinum)}
+.ref-meta{margin:32px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:26px 36px}
+.ref-meta dt{font:500 13px/1 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--platinum)}
+.ref-meta dd{margin:8px 0 0;font-size:20px;line-height:1.35;color:var(--ivory)}
+.ref-meta dd span{display:block}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(13,15,18,.94);color:var(--ivory);font-size:20px;line-height:1.5;padding:18px 28px 22px;border-top:1px solid rgba(212,216,224,.35);display:none}
+#notes b{font:500 13px/1 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--platinum);display:block;margin-bottom:8px}
+body.notes #notes{display:block}
+.export #notes{display:none!important}
+@media print{#notes{display:none!important}}
+</style></head><body><main id="viewport"><div id="deck"><section class="slide dark cover" id="s1" aria-label="Slide 1: Esperienza interattiva “Casa Pirandello”." data-note="">
+<img class="cover-full" src="assets/prompt1.jpg" alt="Simulazione della figura olografica di Pirandello nello studio">
+<div class="shade-full"></div>
+<div class="cover-col">
+  <div class="lockup"><span>Casa di Pirandello</span><span class="lk-sep"></span><span class="lk-org">M.DS & Aurea IA</span></div>
+  <div class="chip tag">Proposta progettuale · casa-museo</div>
+  <h1 class="display">Esperienza interattiva<br>“Casa Pirandello”</h1>
+  <p class="lead">Via Antonio Bosio, Roma. Le stanze dei suoi ultimi anni e, nello studio, una figura olografica ricostruita che risponde sulle sue opere citando fedelmente le sue pagine. La voce dell’autore ricostruita con l’IA.</p>
+  <p class="disclosure">Uno strumento culturale e didattico che integra i metodi di studio tradizionali.</p>
+  <dl class="meta3">
+    <div><dt>Oggetto</dt><dd>Presentazione del progetto pilota</dd></div>
+    <div><dt>Data</dt><dd>4 dicembre 2026</dd></div>
+  </dl>
+</div>
+<p class="cap-ed cap-cover">Simulazione dell’installazione reversibile</p><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">01 / 10</span></footer></section><section class="slide split" id="s2" aria-label="Slide 2: La visita diventa un dialogo" data-note=""><header class="hd col-l"><div class="kicker"><span class="kn">02</span><span class="kt">L’idea</span></div><h1>La visita diventa<br>un dialogo</h1></header>
+<img class="panel-r" src="assets/prompt2.jpg" alt="Simulazione: visitatore in dialogo con la figura olografica nello studio" style="object-position:29% center">
+<p class="cap-ed cap-panel">Simulazione dell’installazione reversibile</p>
+<div class="copy-l">
+  <p class="q">Si entra da visitatori. Si esce da interlocutori.</p>
+  <div class="cmp">
+    <div class="cmp-row"><span class="cmp-k">La casa</span><div><b>Si attraversa</b><p>Lo studio, i libri, gli oggetti: le stanze in cui Pirandello ha vissuto e lavorato fino al 1936.</p></div></div>
+    <div class="cmp-row hi"><span class="cmp-k">Il dialogo</span><div><b>Si interroga</b><p>Nello studio, la figura olografica ricostruita di Pirandello risponde alle domande sulle sue opere.</p></div></div>
+    <div class="cmp-row"><span class="cmp-k">Le fonti</span><div><b>Si valida</b><p>Ogni risposta viene verificata. Il visitatore può riscontrarne il contenuto e i riferimenti alle fonti.</p></div></div>
+  </div>
+  <div class="access"><span class="cmp-k">Per chi</span><p>Scuole, visitatori italiani e stranieri, pubblico con disabilità e studiosi.</p></div>
+</div><footer class="ft col-l"><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">02 / 10</span></footer></section><section class="slide visit" id="s3" aria-label="Slide 3: Una visita in quattro tempi" data-note=""><header class="hd "><div class="kicker"><span class="kn">03</span><span class="kt">La visita</span></div><h1>Una visita in quattro tempi</h1></header>
+<div class="route-band"><img src="assets/studio_bosio_reale.jpg" alt="Lo studio di Pirandello in via Antonio Bosio" style="object-position:50% 60%"><p class="cap-ed cap-band">Lo studio di via Antonio Bosio, Roma · fotografia</p></div>
+<div class="route">
+  <div class="rt"><span class="label">01 · La soglia</span><h2>Prima di entrare</h2><p>Il visitatore sa che incontrerà una voce ricostruita, e perché.</p></div>
+  <div class="rt"><span class="label">02 · Le stanze</span><h2>Le stanze autentiche</h2><p>Il percorso resta quello dell’ente. Nessun ambiente storico viene modificato.</p></div>
+  <div class="rt hi"><span class="label">03 · Lo studio</span><h2>L’incontro</h2><p>Pirandello appare e risponde. La domanda è del visitatore, la risposta è attinente alle opere.</p></div>
+  <div class="rt"><span class="label">04 · La pagina</span><h2>Il congedo</h2><p>Il passo citato resta al visitatore. Lettura e approfondimenti proseguono oltre l’uscio...</p></div>
+</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">03 / 10</span></footer></section><section class="slide meet" id="s4" aria-label="Slide 4: Il visitatore chiede. Pirandello risponde." data-note=""><header class="hd "><div class="kicker"><span class="kn">04</span><span class="kt">L’incontro</span><span class="hd-meta">Prototipo operativo</span></div><h1>Il visitatore chiede. Pirandello risponde.</h1></header>
+<div class="shots">
+  <article class="shot"><div class="frame reg"><img src="assets/regia-pilota.png" alt="Schermata reale della Regia"></div>
+    <div class="label">01 · Modulo di controllo</div><h2>La domanda</h2><p>Il visitatore parla direttamente alla figura olografica (o in alternativa può scrivere su un dispositivo digitale). Il modulo di controllo IA gestisce l’interazione.</p></article>
+  <article class="shot"><div class="frame por"><img src="assets/ritratto-reale.png" alt="Schermata reale della vista ritratto"></div>
+    <div class="label">02 · Ologramma</div><h2>La risposta</h2><p>L’ologramma risponde in prima persona nell’installazione con voce e labiale sincronizzati. O in alternativa su dispositivo digitale.</p></article>
+  <article class="shot"><div class="frame src"><div class="pg"><img src="assets/pag_073.png" alt="Facsimile reale, pagina 73"><i class="hl" style="left:12.17954%;top:20.39747%;width:75.69003%;height:10.71688%"></i></div></div>
+    <div class="label">03 · Display delle fonti</div><h2>La prova</h2><p>Mentre l’ologramma risponde, accanto si apre la pagina autentica da cui nasce la risposta.</p></article>
+  <span class="arr a1" aria-hidden="true"></span><span class="arr a2" aria-hidden="true"></span>
+</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">04 / 10</span></footer></section><section class="slide demo" id="s5" aria-label="Slide 5: «Chi è Moscarda per gli altri?»" data-note=""><header class="hd "><div class="kicker"><span class="kn">05</span><span class="kt">Test</span></div><h1>«Chi è Moscarda per gli altri?»</h1></header>
+<div class="demo-grid">
+  <article class="gen">
+    <div class="label">Interpretazione generata · motore vocale</div>
+    <h2>Ciò che risponde l’ologramma</h2>
+    <div class="chip inv">Lettura interpretativa</div>
+    <p class="spoken">Ah, che bella domanda! Vedete, Moscarda per gli altri non è uno solo: è centomila. Sono tanti modi diversi in cui lo vedono, con tutte le sue contraddizioni e piccole follie. Ciascuno si fa un’immagine di lui, una specie di maschera che calza perfetta solo ai loro occhi, ma che spesso gli sfugge.</p>
+    <p class="small">Risposta reale del sistema, riportata senza ritocchi: la calibrazione del registro e della pertinenza critica spetta al tavolo scientifico.</p>
+  </article>
+  <article class="auth">
+    <div class="label">Testo autentico</div>
+    <h2>Ciò che ha scritto Pirandello</h2>
+    <blockquote>Ma voglio dirvi prima, almeno in succinto, le pazzie che cominciai a fare per scoprire <mark>tutti quegli altri Moscarda che vivevano nei miei piú vicini conoscenti</mark>, e distruggerli a uno a uno.</blockquote>
+    <div class="ref"><b>Libro III, cap. I</b><span class="mono">Blocco P73_01</span><span class="ref-sub">ed. Liber Liber (pilota), p. 73</span></div>
+    <div class="fax"><div class="crop"><img src="assets/pag_073.png" alt="Ritaglio autentico del blocco P73_01"></div></div>
+  </article>
+</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">05 / 10</span></footer></section><section class="slide fidelity" id="s6" aria-label="Slide 6: L’ologramma interpreta. Le citazioni no." data-note=""><header class="hd "><div class="kicker"><span class="kn">06</span><span class="kt">Fedeltà alle fonti</span></div><h1>L’ologramma interpreta. Le citazioni no.</h1></header>
+<div class="pipe sm">
+  <article class="node"><div class="label">01</div><h2>La domanda</h2><p>«Chi è Moscarda per gli altri?»</p></article>
+  <span class="conn"></span>
+  <article class="node"><div class="label">02</div><h2>L’ologramma elabora</h2><p>Una risposta in voce e gli ID dei passi a sostegno.</p><span class="code">ID proposto: P73_01</span></article>
+  <span class="conn"></span>
+  <article class="node gate"><div class="label">03 · Filtro server</div><div class="num">964</div><p>blocchi del catalogo · edizione aperta Liber Liber (pilota)</p><span class="code">P73_01 ∈ catalogo</span></article>
+  <span class="conn"></span>
+  <article class="node"><div class="label">04</div><h2>La pagina si apre</h2><p>Il blocco originale, parola per parola.</p><span class="code">Libro III, cap. I · P73_01</span></article>
+</div>
+<div class="fd">
+  <article class="rf-voice">
+    <div class="label">Esempio di risposta in arresto · Non attestato</div>
+    <p class="rf-q">«Che cosa raccontò Dida in confidenza a un’amica subito dopo quella discussione allo specchio?»</p>
+    <p class="spoken">Non posso raccontarvi quella confidenza: nel Libro primo non è riportata. Ho affidato il racconto alla prospettiva di Moscarda, non all’accesso diretto ai pensieri e ai colloqui privati di Dida.</p>
+    <p class="rf-test">Test reale sul server (<span class="mono">P999_99</span>, 3 dicembre 2026): gli ID assenti dal catalogo vengono scartati e la risposta passa automaticamente in questo stato.</p>
+  </article>
+  <div class="fd-r">
+    <div class="chk"><span>01</span><p>Ogni ID proposto è confrontato con il catalogo: se non esiste, viene scartato.</p></div>
+    <div class="chk"><span>02</span><p>Senza riferimenti validi, la risposta si ferma: <b class="nowrap">NON ATTESTATO.</b></p></div>
+    <div class="chk"><span>03</span><p>Il server garantisce l’autenticità letterale del passo; pertinenza critica e registro della voce vengono validati dagli studiosi.</p></div>
+  </div>
+</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">06 / 10</span></footer></section><section class="slide tutela" id="s7" aria-label="Slide 7: La casa resta com’è" data-note=""><header class="hd "><div class="kicker"><span class="kn">07</span><span class="kt">Tutela</span></div><h1>La casa resta com’è</h1></header>
+<div class="route-band care-band"><img src="assets/prompt2.jpg" alt="Simulazione: base ottica circolare appoggiata sul pavimento a scacchi" style="object-position:50% 98%"><p class="cap-ed cap-band">Simulazione dell’installazione reversibile</p></div>
+<div class="route care">
+  <div class="rt"><span class="label">01</span><h2>Reversibile</h2><p>Proiezione aperta su base ottica appoggiata: nessuna vetrina, nessun fissaggio a pareti, pavimenti o arredi.</p></div>
+  <div class="rt"><span class="label">02</span><h2>Discreta</h2><p>Dispositivi ridotti al minimo, collocati con discrezione.</p></div>
+  <div class="rt"><span class="label">03</span><h2>Accessibile</h2><p>Voce sottotitolata, percorsi multilingua e per visitatori con disabilità.</p></div>
+  <div class="rt"><span class="label">04</span><h2>Dichiarata</h2><p>La voce è una ricostruzione, segnalata come tale (trasparenza AI Act).</p></div>
+</div>
+<div class="gov2"></div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">07 / 10</span></footer></section><section class="slide split" id="s8" aria-label="Slide 8: Il dubbio può riportare il lettore alla pagina" data-note=""><header class="hd col-l"><div class="kicker"><span class="kn">08</span><span class="kt">Perché serve</span></div><h1>Il dubbio può riportare<br>il lettore alla pagina</h1></header>
+<img class="panel-r" src="assets/slide02_biblioteca_specchio.png" alt="Libro aperto davanti a uno specchio in biblioteca">
+<div class="copy-l">
+  <p class="q">«Perché Moscarda distrugge tutto per un difetto del naso?»</p>
+  <div class="cmp">
+    <div class="cmp-row"><span class="cmp-k">Archivio</span><div><b>Si consulta</b><p>Conserva i testi. La domanda resta al lettore.</p></div></div>
+    <div class="cmp-row"><span class="cmp-k">IA generica</span><div><b>Può sbagliare</b><p>Può inventare citazioni e perdere il legame con il libro.</p></div></div>
+    <div class="cmp-row hi"><span class="cmp-k">Il Libro Parlante</span><div><b>Risponde sul testo</b><p>Collega il dialogo a un passo verificabile.</p></div></div>
+  </div>
+  <div class="access"><span class="cmp-k">Accessibilità</span><p>Il dialogo ancorato al testo apre l’opera a musei, biblioteche e pubblici non specialistici, verso percorsi inclusivi e multilingua.</p></div>
+</div><footer class="ft col-l"><span class="ft-brand">Il Libro Parlante · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="ft-n">08 / 10</span></footer></section><section class="slide split" id="s9" aria-label="Slide 9: Il Libro Parlante: oltre la visita" data-note=""><header class="hd col-l"><div class="kicker"><span class="kn">09</span><span class="kt">La piattaforma</span></div><h1>Il Libro Parlante:<br>oltre la visita</h1></header>
+<img class="panel-r" src="assets/casa_D_libro.jpg" alt="Lettore con libro e tablet in biblioteca">
+<div class="copy-l">
+  <p class="q">Pirandello, fuori dalle mura della casa.</p>
+  <div class="cmp">
+    <div class="cmp-row"><span class="cmp-k">Consulta</span><div><b>L’archivio</b><p>Scritti e appunti digitalizzati, pagina per pagina, in facsimile ricercabile.</p></div></div>
+    <div class="cmp-row"><span class="cmp-k">Interroga</span><div><b>La voce</b><p>Le stesse domande della casa, da un’aula, una biblioteca, uno studio.</p></div></div>
+    <div class="cmp-row hi"><span class="cmp-k">Verifica</span><div><b>La pagina</b><p>Ogni risposta riapre il passo da cui nasce.</p></div></div>
+  </div>
+  <div class="access"><span class="cmp-k">Oggi</span><p>Il prototipo del Libro Parlante è attualmente in funzione</p></div>
+</div><footer class="ft col-l"><span class="ft-brand">M.DS & Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span><span class="ft-n">09 / 10</span></footer></section><section class="slide dark closing" id="s10" aria-label="Slide 10: Ing. Massimiliano De Santis" data-note="">
+<img class="cover-full" src="assets/prompt3.jpg" alt="Simulazione della figura olografica di Pirandello, mezzo busto">
+<div class="close-vig"></div><header class="hd cl-hd"><div class="kicker"><span class="kn">10</span><span class="kt">Riferimenti</span></div><h1>Ing. Massimiliano<br>De Santis</h1></header>
+<div class="cl refs">
+  <p class="role">Amministratore di Aurea IA<br>e di M.DS S.r.l. Unipersonale.</p>
+  <div class="ref-co">
+    <div><b>Aurea IA</b><span>Amministratore</span></div>
+    <div><b>M.DS S.r.l. Unipersonale</b><span>P. IVA 14322151003</span></div>
+  </div>
+  <dl class="ref-meta">
+    <div><dt>Email</dt><dd>info@mds-service.it</dd></div>
+    <div><dt>Telefono</dt><dd>06 6932 3877<span>393 904 3775</span></dd></div>
+    <div><dt>Sede</dt><dd>Viale Giorgio Ribotta 21<span>00144 Roma</span></dd></div>
+    <div><dt>Web</dt><dd>www.mds-service.it</dd></div>
+  </dl>
+</div>
+<p class="cap-ed cap-cover">Simulazione dell’installazione reversibile</p><footer class="ft "><span class="ft-brand">Casa di Pirandello · M.DS e Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span><span class="ft-n">10 / 10</span></footer></section></div></main><nav class="nav" aria-label="Navigazione slide"><button id="prev" aria-label="Slide precedente">←</button><button id="count" aria-label="Numero della slide" disabled>01 / 10</button><button id="grid" aria-label="Panoramica delle slide">G</button><button id="next" aria-label="Slide successiva">→</button></nav><div id="notes" aria-live="polite"><span id="nt"></span></div><div id="black"></div><script>
+const slides=[...document.querySelectorAll('.slide')];const N=slides.length;const body=document.body;let cur=1,idle;
+function show(n){n=Math.max(1,Math.min(N,n));cur=n;slides.forEach((s,i)=>s.classList.toggle('active',i===n-1));history.replaceState(null,'','#'+n);document.getElementById('count').textContent=String(n).padStart(2,'0')+' / '+N;document.getElementById('nt').textContent=slides[n-1].dataset.note||''}
+function size(){document.getElementById('deck').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}
+function overview(on){body.classList.toggle('overview',on);slides.forEach((s,i)=>{if(on){const c=i%5,r=Math.floor(i/5);s.style.transformOrigin='0 0';s.style.transform='translate('+(47+c*370)+'px,'+(334+r*218)+'px) scale(.18)'}else{s.style.transform='';s.style.transformOrigin=''}})}
+slides.forEach((s,i)=>s.addEventListener('click',()=>{if(body.classList.contains('overview')){overview(false);show(i+1)}}));
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('grid').onclick=()=>overview(!body.classList.contains('overview'));
+addEventListener('keydown',e=>{const k=e.key;
+ if(k==='n'||k==='N'){body.classList.toggle('notes');return}
+ if(k==='b'||k==='B'||k==='.'){body.classList.toggle('blank');return}
+ if(body.classList.contains('blank'))return;
+ if(k==='g'||k==='G'){overview(!body.classList.contains('overview'));return}
+ if(k==='Escape'&&body.classList.contains('overview')){overview(false);return}
+ if(body.classList.contains('overview'))return;
+ if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();show(cur+1)}
+ if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();show(cur-1)}
+ if(k==='Home')show(1);if(k==='End')show(N);
+ if(k==='f'||k==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen()}});
+addEventListener('mousemove',()=>{body.classList.add('ui');body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{body.classList.remove('ui');body.classList.add('idle')},2200)});
+addEventListener('resize',size);
+addEventListener('hashchange',()=>show(Number(location.hash.slice(1))||1));
+if(new URLSearchParams(location.search).has('export'))body.classList.add('export');
+size();show(Number(location.hash.slice(1))||1);
+</script></body></html>
