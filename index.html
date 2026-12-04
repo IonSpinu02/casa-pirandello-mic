@@ -282,7 +282,7 @@ body.overview .slide.active{outline:8px solid var(--ivory)}
 .scal{background:#ECEAE2;border-top:2px solid #162A4C}
 .scal .label{color:var(--blue)}
 .prop p,.scal p{font-size:20px;line-height:1.45;margin-top:10px}
-.close-vig{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,18,0) 46%,rgba(13,15,18,.78) 54%,rgba(13,15,18,.96) 60%,#0D0F12 66%),linear-gradient(0deg,rgba(13,15,18,.86) 0,rgba(13,15,18,0) 24%)}
+.close-vig{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,0) 38%,rgba(10,10,12,.2) 48%,rgba(10,10,12,.62) 56%,rgba(10,10,12,.94) 64%,#0A0A0C 72%),linear-gradient(180deg,transparent 75%,rgba(10,10,12,.88) 100%)}
 .hd.cl-hd{left:1040px}
 .why-band{position:absolute;left:0;right:0;top:250px;height:320px;overflow:hidden;background:var(--dark)}
 .why-band img{width:100%;height:100%;object-fit:cover;object-position:68% 58%}
@@ -297,23 +297,34 @@ body.overview .slide.active{outline:8px solid var(--ivory)}
 .why-grid article.hi h2{color:var(--ivory)}
 .why-acc{position:absolute;left:96px;right:96px;top:860px;display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:start;border-top:1px solid var(--line);padding-top:16px}
 .why-acc p{margin:0;font-size:20px;line-height:1.4;color:var(--slate)}
-.hd.cl-hd h1{font-size:68px;line-height:1.02;color:var(--ivory)}
-.closing .cl.refs{top:248px}
-.closing .role{max-width:22em;margin:0;font-size:22px;line-height:1.35;color:#E9EAEE}
-.ref-co{margin-top:16px;border-top:1px solid rgba(212,216,224,.28)}
-.ref-co div{padding:10px 0;border-bottom:1px solid rgba(212,216,224,.16)}
-.ref-co b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--ivory)}
-.ref-co span{display:block;margin-top:2px;font-size:16px;line-height:1.35;color:var(--platinum)}
-.manifesto{margin-top:22px}
-.manifesto p{margin:0;font-size:18px;line-height:1.4;color:#E9EAEE}
-.manifesto p+p{margin-top:12px;font-size:26px;line-height:1.22;font-weight:600;letter-spacing:-.02em;color:var(--ivory)}
-.vid-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.vid-btn{appearance:none;cursor:pointer;text-align:left;border:1px solid rgba(212,216,224,.4);background:transparent;color:var(--ivory);padding:16px 18px;font:600 18px/1.2 Manrope,sans-serif}
-a.vid-btn{display:block;text-decoration:none}
-.vid-btn span{display:block;margin-bottom:8px;font:500 12px/1 "Plex Mono",Consolas,monospace;letter-spacing:.14em;color:var(--platinum)}
-.vid-btn:hover{background:var(--ivory);color:var(--dark)}
-.vid-btn:hover span{color:var(--slate)}
-.closing .ref-meta{position:absolute;left:1040px;right:96px;bottom:96px;margin:0;z-index:4}
+.closing .cl.refs{left:1080px;right:88px;top:64px;bottom:118px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;z-index:4}
+.closing .hd.cl-hd{position:static;left:auto;right:auto;top:auto}
+.closing .kicker{color:#C9A97E;margin-bottom:14px}
+.closing .kn{color:#C9A97E}
+.closing .kt{display:none}
+.closing .hd.cl-hd h1{font-size:56px;line-height:1.02;letter-spacing:-.03em;color:#F2EFE9;max-width:12em}
+.closing .role{max-width:24em;margin:12px 0 0;font-size:22px;line-height:1.35;font-weight:500;color:rgba(242,239,233,.68)}
+.closing .manifesto{margin:0;max-width:36em}
+.closing .manifesto .lede{margin:0;max-width:34em;font-size:17px;line-height:1.45;font-weight:500;color:rgba(242,239,233,.60)}
+.closing .manifesto .statement{margin:28px 0 0;max-width:16em;font-family:Cormorant,Georgia,serif;font-weight:500;font-size:36px;line-height:1.2;letter-spacing:-.015em;color:#F2EFE9}
+.closing .vid-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}
+.closing .vid-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:92px;padding:18px 48px 18px 18px;text-align:left;text-decoration:none;cursor:pointer;color:#F2EFE9;background:rgba(255,255,255,.02);border:1px solid rgba(242,239,233,.18);font:600 18px/1.2 Manrope,sans-serif;transition:background .2s,border-color .2s}
+.closing .vid-btn span{display:block;margin:0 0 8px;font:500 12px/1 "Plex Mono",Consolas,monospace;letter-spacing:.16em;color:rgba(242,239,233,.55)}
+.closing .vid-btn .go{position:absolute;right:18px;top:50%;font-style:normal;font-weight:500;transform:translateY(-50%);transition:transform .2s ease}
+.closing .vid-btn:hover{background:rgba(255,255,255,.06);border-color:rgba(242,239,233,.36);color:#F2EFE9}
+.closing .vid-btn:hover span{color:rgba(242,239,233,.72)}
+.closing .vid-btn:hover .go{transform:translate(6px,-50%)}
+.closing .vid-btn.is-primary{background:rgba(201,169,126,.12);border-color:rgba(201,169,126,.45)}
+.closing .vid-btn.is-primary span{color:#C9A97E}
+.closing .vid-btn.is-primary:hover{background:rgba(201,169,126,.22);border-color:rgba(201,169,126,.72)}
+.closing .vid-btn.is-primary:hover span{color:#C9A97E}
+.closing .ref-meta{position:static;margin:0;padding-top:20px;border-top:1px solid rgba(242,239,233,.10);display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:20px}
+.closing .ref-meta dt{font:500 12px/1 "Plex Mono",Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:#C9A97E;opacity:.85}
+.closing .ref-meta dd{margin:8px 0 0;font-size:20px;line-height:1.35;color:#F2EFE9}
+.closing .ref-meta .vat{display:block;margin-top:6px;font-size:14px;letter-spacing:.03em;color:rgba(242,239,233,.55)}
+.closing .cap-ed{color:#F2EFE9}
+.closing .ft-n{display:none}
+.closing .ft{color:rgba(242,239,233,.72)}
 .vid-stage{position:absolute;inset:0;z-index:12;display:grid;place-items:center;background:rgba(13,15,18,.94)}
 .vid-stage[hidden]{display:none}
 .vid-stage video{width:min(1500px,88%);max-height:78%;background:#000}
@@ -327,7 +338,7 @@ a.vid-btn{display:block;text-decoration:none}
 body.notes #notes{display:block}
 .export #notes{display:none!important}
 @media print{#notes{display:none!important}}
-</style></head><body><main id="viewport"><div id="deck"><section class="slide dark cover" id="s1" aria-label="Slide 1: Esperienza interattiva “Casa Pirandello”." data-note="">
+</style></head><body><main id="viewport"><div id="deck"><section class="slide dark cover" id="s1" aria-label="Slide 1: Esperienza interattiva “Casa Pirandello”." data-note="Una frase: nella casa di via Bosio si visita il patrimonio e, nello stesso luogo, si interroga Pirandello sulle sue opere. Dire subito che è una voce ricostruita e che l’immagine è una simulazione.">
 <img class="cover-full" src="assets/prompt1.jpg" alt="Simulazione della figura olografica di Pirandello nello studio">
 <div class="shade-full"></div>
 <div class="cover-col">
@@ -341,7 +352,7 @@ body.notes #notes{display:block}
     <div><dt>Data</dt><dd>4 dicembre 2026</dd></div>
   </dl>
 </div>
-<p class="cap-ed cap-cover">Simulazione dell’installazione reversibile</p><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">01 / 10</span></footer></section><section class="slide split" id="s2" aria-label="Slide 2: La visita diventa un dialogo" data-note=""><header class="hd col-l"><div class="kicker"><span class="kn">02</span><span class="kt">L’idea</span></div><h1>La visita diventa<br>un dialogo</h1></header>
+<p class="cap-ed cap-cover">Simulazione dell’installazione reversibile</p><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">01 / 10</span></footer></section><section class="slide split" id="s2" aria-label="Slide 2: La visita diventa un dialogo" data-note="Tre verbi: si attraversa, si interroga, si valida. Il dialogo non sostituisce la visita: la completa."><header class="hd col-l"><div class="kicker"><span class="kn">02</span><span class="kt">L’idea</span></div><h1>La visita diventa<br>un dialogo</h1></header>
 <img class="panel-r" src="assets/prompt2.jpg" alt="Simulazione: visitatore in dialogo con la figura olografica nello studio" style="object-position:29% center">
 <p class="cap-ed cap-panel">Simulazione dell’installazione reversibile</p>
 <div class="copy-l">
@@ -352,14 +363,14 @@ body.notes #notes{display:block}
     <div class="cmp-row"><span class="cmp-k">Le fonti</span><div><b>Si valida</b><p>Ogni risposta viene verificata. Il visitatore può riscontrarne il contenuto e i riferimenti alle fonti.</p></div></div>
   </div>
   <div class="access"><span class="cmp-k">Per chi</span><p>Scuole, visitatori italiani e stranieri, pubblico con disabilità e studiosi.</p></div>
-</div><footer class="ft col-l"><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">02 / 10</span></footer></section><section class="slide visit" id="s3" aria-label="Slide 3: Una visita in quattro tempi" data-note=""><header class="hd "><div class="kicker"><span class="kn">03</span><span class="kt">La visita</span></div><h1>Una visita in quattro tempi</h1></header>
+</div><footer class="ft col-l"><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">02 / 10</span></footer></section><section class="slide visit" id="s3" aria-label="Slide 3: Una visita in quattro tempi" data-note="La foto è lo studio reale, senza installazione. La visita resta quella dell’ente: l’incontro è un tempo del percorso, non un’attrazione separata."><header class="hd "><div class="kicker"><span class="kn">03</span><span class="kt">La visita</span></div><h1>Una visita in quattro tempi</h1></header>
 <div class="route-band"><img src="assets/studio_bosio_reale.jpg" alt="Lo studio di Pirandello in via Antonio Bosio" style="object-position:50% 60%"><p class="cap-ed cap-band">Lo studio di via Antonio Bosio, Roma · fotografia</p></div>
 <div class="route">
   <div class="rt"><span class="label">01 · La soglia</span><h2>Prima di entrare</h2><p>Il visitatore sa che incontrerà una voce ricostruita, e perché.</p></div>
   <div class="rt"><span class="label">02 · Le stanze</span><h2>Le stanze autentiche</h2><p>Il percorso resta quello dell’ente. Nessun ambiente storico viene modificato.</p></div>
   <div class="rt hi"><span class="label">03 · Lo studio</span><h2>L’incontro</h2><p>Pirandello appare e risponde. La domanda è del visitatore, la risposta è attinente alle opere.</p></div>
   <div class="rt"><span class="label">04 · La pagina</span><h2>Il congedo</h2><p>Il passo citato resta al visitatore. Lettura e approfondimenti proseguono oltre l’uscio...</p></div>
-</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">03 / 10</span></footer></section><section class="slide meet" id="s4" aria-label="Slide 4: Il visitatore chiede. Pirandello risponde." data-note=""><header class="hd "><div class="kicker"><span class="kn">04</span><span class="kt">L’incontro</span><span class="hd-meta">Prototipo operativo</span></div><h1>Il visitatore chiede. Pirandello risponde.</h1></header>
+</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">03 / 10</span></footer></section><section class="slide meet" id="s4" aria-label="Slide 4: Il visitatore chiede. Pirandello risponde." data-note="Tre schermate reali del prototipo. Oggi la voce esce da uno schermo con ritratto fermo; la proiezione olografica aperta è la fase successiva. Il riquadro evidenziato sul facsimile è il blocco P73_01, con le coordinate reali del catalogo."><header class="hd "><div class="kicker"><span class="kn">04</span><span class="kt">L’incontro</span><span class="hd-meta">Prototipo operativo</span></div><h1>Il visitatore chiede. Pirandello risponde.</h1></header>
 <div class="shots">
   <article class="shot"><div class="frame reg"><img src="assets/regia-pilota.png" alt="Schermata reale della Regia"></div>
     <div class="label">01 · Modulo di controllo</div><h2>La domanda</h2><p>Il visitatore parla direttamente alla figura olografica (o in alternativa può scrivere su un dispositivo digitale). Il modulo di controllo IA gestisce l’interazione.</p></article>
@@ -368,7 +379,7 @@ body.notes #notes{display:block}
   <article class="shot"><div class="frame src"><div class="pg"><img src="assets/pag_073.png" alt="Facsimile reale, pagina 73"><i class="hl" style="left:12.17954%;top:20.39747%;width:75.69003%;height:10.71688%"></i></div></div>
     <div class="label">03 · Display delle fonti</div><h2>La prova</h2><p>Mentre l’ologramma risponde, accanto si apre la pagina autentica da cui nasce la risposta.</p></article>
   <span class="arr a1" aria-hidden="true"></span><span class="arr a2" aria-hidden="true"></span>
-</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">04 / 10</span></footer></section><section class="slide demo" id="s5" aria-label="Slide 5: «Chi è Moscarda per gli altri?»" data-note=""><header class="hd "><div class="kicker"><span class="kn">05</span><span class="kt">Test</span></div><h1>«Chi è Moscarda per gli altri?»</h1></header>
+</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">04 / 10</span></footer></section><section class="slide demo" id="s5" aria-label="Slide 5: «Chi è Moscarda per gli altri?»" data-note="NON MOSTRARE IN SLIDE. Oggi il catalogo contiene un solo romanzo: Uno, nessuno e centomila (964 blocchi). In sala, domande solo su questo romanzo. Il 3 dicembre una domanda dal vivo su Mattia Pascal ha prodotto passi reali ma non pertinenti: non ripeterla."><header class="hd "><div class="kicker"><span class="kn">05</span><span class="kt">Test</span></div><h1>«Chi è Moscarda per gli altri?»</h1></header>
 <div class="demo-grid">
   <article class="gen">
     <div class="label">Interpretazione generata · motore vocale</div>
@@ -384,7 +395,7 @@ body.notes #notes{display:block}
     <div class="ref"><b>Libro III, cap. I</b><span class="mono">Blocco P73_01</span><span class="ref-sub">ed. Liber Liber (pilota), p. 73</span></div>
     <div class="fax"><div class="crop"><img src="assets/pag_073.png" alt="Ritaglio autentico del blocco P73_01"></div></div>
   </article>
-</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">05 / 10</span></footer></section><section class="slide fidelity" id="s6" aria-label="Slide 6: L’ologramma interpreta. Le citazioni no." data-note=""><header class="hd "><div class="kicker"><span class="kn">06</span><span class="kt">Fedeltà alle fonti</span></div><h1>L’ologramma interpreta. Le citazioni no.</h1></header>
+</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">05 / 10</span></footer></section><section class="slide fidelity" id="s6" aria-label="Slide 6: L’ologramma interpreta. Le citazioni no." data-note="Il filtro controlla che gli ID esistano, non che siano pertinenti: per questo serve il tavolo scientifico. La risposta su Dida è un esempio predefinito, non generato dal vivo; il test P999_99 invece è un’esecuzione reale del filtro."><header class="hd "><div class="kicker"><span class="kn">06</span><span class="kt">Fedeltà alle fonti</span></div><h1>L’ologramma interpreta. Le citazioni no.</h1></header>
 <div class="pipe sm">
   <article class="node"><div class="label">01</div><h2>La domanda</h2><p>«Chi è Moscarda per gli altri?»</p></article>
   <span class="conn"></span>
@@ -406,7 +417,7 @@ body.notes #notes{display:block}
     <div class="chk"><span>02</span><p>Senza riferimenti validi, la risposta si ferma: <b class="nowrap">NON ATTESTATO.</b></p></div>
     <div class="chk"><span>03</span><p>Il server garantisce l’autenticità letterale del passo; pertinenza critica e registro della voce vengono validati dagli studiosi.</p></div>
   </div>
-</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">06 / 10</span></footer></section><section class="slide tutela" id="s7" aria-label="Slide 7: La casa resta com’è" data-note=""><header class="hd "><div class="kicker"><span class="kn">07</span><span class="kt">Tutela</span></div><h1>La casa resta com’è</h1></header>
+</div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">06 / 10</span></footer></section><section class="slide tutela" id="s7" aria-label="Slide 7: La casa resta com’è" data-note="Rassicurare sulla tutela: nessun lavoro sulla casa, base appoggiata e rimovibile, collocazione decisa con i conservatori."><header class="hd "><div class="kicker"><span class="kn">07</span><span class="kt">Tutela</span></div><h1>La casa resta com’è</h1></header>
 <div class="route-band care-band"><img src="assets/prompt2.jpg" alt="Simulazione: base ottica circolare appoggiata sul pavimento a scacchi" style="object-position:50% 98%"><p class="cap-ed cap-band">Simulazione dell’installazione reversibile</p></div>
 <div class="route care">
   <div class="rt"><span class="label">01</span><h2>Reversibile</h2><p>Proiezione aperta su base ottica appoggiata: nessuna vetrina, nessun fissaggio a pareti, pavimenti o arredi.</p></div>
@@ -414,7 +425,7 @@ body.notes #notes{display:block}
   <div class="rt"><span class="label">03</span><h2>Accessibile</h2><p>Voce sottotitolata, percorsi multilingua e per visitatori con disabilità.</p></div>
   <div class="rt"><span class="label">04</span><h2>Dichiarata</h2><p>La voce è una ricostruzione, segnalata come tale (trasparenza AI Act).</p></div>
 </div>
-<div class="gov2"></div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">07 / 10</span></footer></section><section class="slide split" id="s8" aria-label="Slide 8: Il Libro Parlante: oltre la visita" data-note=""><header class="hd col-l"><div class="kicker"><span class="kn">08</span><span class="kt">La piattaforma</span></div><h1>Il Libro Parlante:<br>oltre la visita</h1></header>
+<div class="gov2"></div><footer class="ft "><span class="ft-brand">Casa di Pirandello · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="ft-n">07 / 10</span></footer></section><section class="slide split" id="s8" aria-label="Slide 8: Il Libro Parlante: oltre la visita" data-note="Il Libro Parlante è il motore della figura olografica e il modo in cui la visita continua dopo l’uscita."><header class="hd col-l"><div class="kicker"><span class="kn">08</span><span class="kt">La piattaforma</span></div><h1>Il Libro Parlante:<br>oltre la visita</h1></header>
 <img class="panel-r" src="assets/casa_D_libro.jpg" alt="Lettore con libro e tablet in biblioteca">
 <div class="copy-l">
   <p class="q">Pirandello, fuori dalle mura della casa.</p>
@@ -424,39 +435,35 @@ body.notes #notes{display:block}
     <div class="cmp-row hi"><span class="cmp-k">Verifica</span><div><b>La pagina</b><p>Ogni risposta riapre il passo da cui nasce.</p></div></div>
   </div>
   <div class="access"><span class="cmp-k">Oggi</span><p>Il prototipo del Libro Parlante è attualmente in funzione</p></div>
-</div><footer class="ft col-l"><span class="ft-brand">M.DS & Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="ft-n">08 / 10</span></footer></section><section class="slide why" id="s9" aria-label="Slide 9: Il dubbio può riportare il lettore alla pagina" data-note=""><header class="hd "><div class="kicker"><span class="kn">09</span><span class="kt">Perché serve</span></div><h1>Il dubbio può riportare<br>il lettore alla pagina</h1></header>
+</div><footer class="ft col-l"><span class="ft-brand">M.DS & Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="ft-n">08 / 10</span></footer></section><section class="slide why" id="s9" aria-label="Slide 9: Il dubbio può riportare il lettore alla pagina" data-note="Il dubbio riporta il lettore al passo: l’archivio conserva, un’IA generica può inventare, il Libro Parlante collega la risposta a una pagina verificabile."><header class="hd "><div class="kicker"><span class="kn">09</span><span class="kt">Perché serve</span></div><h1>Il dubbio può riportare<br>il lettore alla pagina</h1></header>
 <div class="why-band"><img src="assets/slide02_biblioteca_specchio.png" alt="Libro aperto davanti a uno specchio in biblioteca"><p class="why-q">«Perché Moscarda distrugge tutto per un difetto<br>del naso?»</p></div>
 <div class="why-grid">
   <article><span class="label">Archivio</span><h2>Si consulta</h2><p>Conserva i testi. La domanda resta al lettore.</p></article>
   <article><span class="label">IA generica</span><h2>Può sbagliare</h2><p>Può inventare citazioni e perdere il legame con il libro.</p></article>
   <article class="hi"><span class="label">Il Libro Parlante</span><h2>Risponde sul testo</h2><p>Collega il dialogo a un passo verificabile.</p></article>
 </div>
-<div class="why-acc"><span class="label">Accessibilità</span><p>Il dialogo ancorato al testo apre l’opera a musei, biblioteche e pubblici non specialistici, verso percorsi inclusivi e multilingua.</p></div><footer class="ft "><span class="ft-brand">Il Libro Parlante · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span><span class="ft-n">09 / 10</span></footer></section><section class="slide dark closing" id="s10" aria-label="Slide 10: Ing. Massimiliano De Santis" data-note="">
+<div class="why-acc"><span class="label">Accessibilità</span><p>Il dialogo ancorato al testo apre l’opera a musei, biblioteche e pubblici non specialistici, verso percorsi inclusivi e multilingua.</p></div><footer class="ft "><span class="ft-brand">Il Libro Parlante · Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span><span class="ft-n">09 / 10</span></footer></section><section class="slide dark closing" id="s10" aria-label="Slide 10: Ing. Massimiliano De Santis" data-note="Chiudere sul referente: amministratore di Aurea IA e di M.DS. Leggere email e telefono.">
 <img class="cover-full" src="assets/prompt3.jpg" alt="Simulazione della figura olografica di Pirandello, mezzo busto">
-<div class="close-vig"></div><header class="hd cl-hd"><div class="kicker"><span class="kn">10</span><span class="kt">Riferimenti</span></div><h1>Ing. Massimiliano<br>De Santis</h1></header>
+<div class="close-vig"></div>
 <div class="cl refs">
-  <p class="role">Amministratore di Aurea IA<br>e di M.DS S.r.l. Unipersonale.</p>
-  <div class="ref-co">
-    <div><b>Aurea IA</b><span>Amministratore</span></div>
-    <div><b>M.DS S.r.l. Unipersonale</b><span>P. IVA 14322151003</span></div>
-  </div>
+  <header class="hd cl-hd"><div class="kicker"><span class="kn">10 — Riferimenti</span></div><h1>Ing. Massimiliano<br>De Santis</h1><p class="role">Amministratore · Aurea IA &amp; M.DS S.r.l. Unipersonale</p></header>
   <div class="manifesto">
-    <p>Un modello che unisce esperienza immersiva, consultazione delle fonti e didattica, concepito per essere replicato in musei, biblioteche, archivi e case museo.</p>
-    <p>Non soltanto parlare con Pirandello, ma entrare<br>nelle sue opere attraverso di lui.</p>
+    <p class="lede">Un modello che unisce esperienza immersiva, consultazione delle fonti e didattica, concepito per essere replicato in musei, biblioteche, archivi e case museo.</p>
+    <p class="statement">Non soltanto parlare con Pirandello, ma entrare nelle sue opere attraverso di lui.</p>
   </div>
   <div class="vid-row">
-    <button type="button" class="vid-btn" data-src="assets/parla-con-pirandello.mp4"><span>01</span>Parla con Pirandello</button>
-    <a class="vid-btn" href="https://ionspinu02.github.io/casa-pirandello-mic/" target="_blank" rel="noopener"><span>02</span>La presentazione</a>
+    <button type="button" class="vid-btn is-primary" data-src="assets/parla-con-pirandello.mp4"><span>01</span>Parla con Pirandello<i class="go" aria-hidden="true">→</i></button>
+    <a class="vid-btn" href="https://libro-parlante-one.vercel.app" target="_blank" rel="noopener"><span>02</span>Il Libro Parlante<i class="go" aria-hidden="true">→</i></a>
   </div>
+  <dl class="ref-meta">
+    <div><dt>Email</dt><dd>info@mds-service.it</dd></div>
+    <div><dt>Telefono</dt><dd>06 6932 3877<span>393 904 3775</span></dd></div>
+    <div><dt>Sede</dt><dd>Viale Giorgio Ribotta 21<span>00144 Roma</span><span class="vat">P. IVA 14322151003</span></dd></div>
+    <div><dt>Web</dt><dd>www.mds-service.it</dd></div>
+  </dl>
 </div>
-<dl class="ref-meta">
-  <div><dt>Email</dt><dd>info@mds-service.it</dd></div>
-  <div><dt>Telefono</dt><dd>06 6932 3877<span>393 904 3775</span></dd></div>
-  <div><dt>Sede</dt><dd>Viale Giorgio Ribotta 21<span>00144 Roma</span></dd></div>
-  <div><dt>Web</dt><dd>www.mds-service.it</dd></div>
-</dl>
 <div class="vid-stage" hidden><video controls playsinline></video><button type="button" class="vid-x">Chiudi</button></div>
-<p class="cap-ed cap-cover">Simulazione dell’installazione reversibile</p><footer class="ft "><span class="ft-brand">Casa di Pirandello · M.DS e Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span><span class="ft-n">10 / 10</span></footer></section></div></main><nav class="nav" aria-label="Navigazione slide"><button id="prev" aria-label="Slide precedente">←</button><button id="count" aria-label="Numero della slide" disabled>01 / 10</button><button id="grid" aria-label="Panoramica delle slide">G</button><button id="next" aria-label="Slide successiva">→</button></nav><div id="notes" aria-live="polite"><span id="nt"></span></div><div id="black"></div><script>
+<p class="cap-ed cap-cover">Simulazione dell’installazione reversibile</p><footer class="ft "><span class="ft-brand">Casa di Pirandello · M.DS e Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span><span class="ft-n">10 / 10</span></footer></section></div></main><nav class="nav" aria-label="Navigazione slide"><button id="prev" aria-label="Slide precedente">←</button><button id="count" aria-label="Numero della slide" disabled>01 / 10</button><button id="grid" aria-label="Panoramica delle slide">G</button><button id="next" aria-label="Slide successiva">→</button></nav><div id="notes" aria-live="polite"><b>Note del relatore · N per chiudere</b><span id="nt"></span></div><div id="black"></div><script>
 const slides=[...document.querySelectorAll('.slide')];const N=slides.length;const body=document.body;let cur=1,idle;
 function show(n){n=Math.max(1,Math.min(N,n));cur=n;slides.forEach((s,i)=>s.classList.toggle('active',i===n-1));history.replaceState(null,'','#'+n);document.getElementById('count').textContent=String(n).padStart(2,'0')+' / '+N;document.getElementById('nt').textContent=slides[n-1].dataset.note||''}
 function size(){document.getElementById('deck').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}
@@ -465,7 +472,7 @@ slides.forEach((s,i)=>s.addEventListener('click',()=>{if(body.classList.contains
 document.getElementById('prev').onclick=()=>show(cur-1);
 document.getElementById('next').onclick=()=>show(cur+1);
 document.getElementById('grid').onclick=()=>overview(!body.classList.contains('overview'));
-function closeVid(){const p=document.querySelector('.vid-stage');if(!p)return;const v=p.querySelector('video');v.pause();v.removeAttribute('src');v.load();p.hidden=true;document.body.classList.remove('playing')}document.querySelectorAll('.vid-btn').forEach(b=>b.addEventListener('click',()=>{const p=document.querySelector('.vid-stage');const v=p.querySelector('video');v.src=b.dataset.src;p.hidden=false;document.body.classList.add('playing');v.play()}));document.querySelector('.vid-x').addEventListener('click',closeVid);addEventListener('keydown',e=>{if(document.body.classList.contains('playing')){if(e.key==='Escape')closeVid();e.preventDefault();return}const k=e.key;
+function closeVid(){const p=document.querySelector('.vid-stage');if(!p)return;const v=p.querySelector('video');v.pause();v.removeAttribute('src');v.load();p.hidden=true;document.body.classList.remove('playing')}document.querySelectorAll('.vid-btn[data-src]').forEach(b=>b.addEventListener('click',()=>{const p=document.querySelector('.vid-stage');const v=p.querySelector('video');v.src=b.dataset.src;p.hidden=false;document.body.classList.add('playing');v.play()}));document.querySelector('.vid-x').addEventListener('click',closeVid);addEventListener('keydown',e=>{if(document.body.classList.contains('playing')){if(e.key==='Escape')closeVid();e.preventDefault();return}const k=e.key;
  if(k==='n'||k==='N'){body.classList.toggle('notes');return}
  if(k==='b'||k==='B'||k==='.'){body.classList.toggle('blank');return}
  if(body.classList.contains('blank'))return;
