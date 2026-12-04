@@ -298,13 +298,27 @@ body.overview .slide.active{outline:8px solid var(--ivory)}
 .why-acc{position:absolute;left:96px;right:96px;top:860px;display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:start;border-top:1px solid var(--line);padding-top:16px}
 .why-acc p{margin:0;font-size:20px;line-height:1.4;color:var(--slate)}
 .hd.cl-hd h1{font-size:68px;line-height:1.02;color:var(--ivory)}
-.closing .cl.refs{top:292px}
-.closing .role{max-width:22em;margin:0;font-size:24px;line-height:1.4;color:#E9EAEE}
-.ref-co{margin-top:32px;border-top:1px solid rgba(212,216,224,.28)}
-.ref-co div{padding:18px 0;border-bottom:1px solid rgba(212,216,224,.16)}
-.ref-co b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ivory)}
-.ref-co span{display:block;margin-top:4px;font-size:17px;line-height:1.4;color:var(--platinum)}
-.ref-meta{margin:32px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:26px 36px}
+.closing .cl.refs{top:248px}
+.closing .role{max-width:22em;margin:0;font-size:22px;line-height:1.35;color:#E9EAEE}
+.ref-co{margin-top:16px;border-top:1px solid rgba(212,216,224,.28)}
+.ref-co div{padding:10px 0;border-bottom:1px solid rgba(212,216,224,.16)}
+.ref-co b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--ivory)}
+.ref-co span{display:block;margin-top:2px;font-size:16px;line-height:1.35;color:var(--platinum)}
+.manifesto{margin-top:22px}
+.manifesto p{margin:0;font-size:18px;line-height:1.4;color:#E9EAEE}
+.manifesto p+p{margin-top:12px;font-size:26px;line-height:1.22;font-weight:600;letter-spacing:-.02em;color:var(--ivory)}
+.vid-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.vid-btn{appearance:none;cursor:pointer;text-align:left;border:1px solid rgba(212,216,224,.4);background:transparent;color:var(--ivory);padding:16px 18px;font:600 18px/1.2 Manrope,sans-serif}
+a.vid-btn{display:block;text-decoration:none}
+.vid-btn span{display:block;margin-bottom:8px;font:500 12px/1 "Plex Mono",Consolas,monospace;letter-spacing:.14em;color:var(--platinum)}
+.vid-btn:hover{background:var(--ivory);color:var(--dark)}
+.vid-btn:hover span{color:var(--slate)}
+.closing .ref-meta{position:absolute;left:1040px;right:96px;bottom:96px;margin:0;z-index:4}
+.vid-stage{position:absolute;inset:0;z-index:12;display:grid;place-items:center;background:rgba(13,15,18,.94)}
+.vid-stage[hidden]{display:none}
+.vid-stage video{width:min(1500px,88%);max-height:78%;background:#000}
+.vid-x{position:absolute;top:36px;right:48px;cursor:pointer;border:1px solid rgba(212,216,224,.4);background:transparent;color:var(--ivory);font:500 14px/1 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px}
+.ref-meta{margin:32px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
 .ref-meta dt{font:500 13px/1 "Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--platinum)}
 .ref-meta dd{margin:8px 0 0;font-size:20px;line-height:1.35;color:var(--ivory)}
 .ref-meta dd span{display:block}
@@ -426,13 +440,22 @@ body.notes #notes{display:block}
     <div><b>Aurea IA</b><span>Amministratore</span></div>
     <div><b>M.DS S.r.l. Unipersonale</b><span>P. IVA 14322151003</span></div>
   </div>
-  <dl class="ref-meta">
-    <div><dt>Email</dt><dd>info@mds-service.it</dd></div>
-    <div><dt>Telefono</dt><dd>06 6932 3877<span>393 904 3775</span></dd></div>
-    <div><dt>Sede</dt><dd>Viale Giorgio Ribotta 21<span>00144 Roma</span></dd></div>
-    <div><dt>Web</dt><dd>www.mds-service.it</dd></div>
-  </dl>
+  <div class="manifesto">
+    <p>Un modello che unisce esperienza immersiva, consultazione delle fonti e didattica, concepito per essere replicato in musei, biblioteche, archivi e case museo.</p>
+    <p>Non soltanto parlare con Pirandello, ma entrare<br>nelle sue opere attraverso di lui.</p>
+  </div>
+  <div class="vid-row">
+    <button type="button" class="vid-btn" data-src="assets/parla-con-pirandello.mp4"><span>01</span>Parla con Pirandello</button>
+    <a class="vid-btn" href="https://ionspinu02.github.io/casa-pirandello-mic/" target="_blank" rel="noopener"><span>02</span>La presentazione</a>
+  </div>
 </div>
+<dl class="ref-meta">
+  <div><dt>Email</dt><dd>info@mds-service.it</dd></div>
+  <div><dt>Telefono</dt><dd>06 6932 3877<span>393 904 3775</span></dd></div>
+  <div><dt>Sede</dt><dd>Viale Giorgio Ribotta 21<span>00144 Roma</span></dd></div>
+  <div><dt>Web</dt><dd>www.mds-service.it</dd></div>
+</dl>
+<div class="vid-stage" hidden><video controls playsinline></video><button type="button" class="vid-x">Chiudi</button></div>
 <p class="cap-ed cap-cover">Simulazione dell’installazione reversibile</p><footer class="ft "><span class="ft-brand">Casa di Pirandello · M.DS e Aurea IA</span><span class="prog" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span><span class="ft-n">10 / 10</span></footer></section></div></main><nav class="nav" aria-label="Navigazione slide"><button id="prev" aria-label="Slide precedente">←</button><button id="count" aria-label="Numero della slide" disabled>01 / 10</button><button id="grid" aria-label="Panoramica delle slide">G</button><button id="next" aria-label="Slide successiva">→</button></nav><div id="notes" aria-live="polite"><span id="nt"></span></div><div id="black"></div><script>
 const slides=[...document.querySelectorAll('.slide')];const N=slides.length;const body=document.body;let cur=1,idle;
 function show(n){n=Math.max(1,Math.min(N,n));cur=n;slides.forEach((s,i)=>s.classList.toggle('active',i===n-1));history.replaceState(null,'','#'+n);document.getElementById('count').textContent=String(n).padStart(2,'0')+' / '+N;document.getElementById('nt').textContent=slides[n-1].dataset.note||''}
@@ -442,7 +465,7 @@ slides.forEach((s,i)=>s.addEventListener('click',()=>{if(body.classList.contains
 document.getElementById('prev').onclick=()=>show(cur-1);
 document.getElementById('next').onclick=()=>show(cur+1);
 document.getElementById('grid').onclick=()=>overview(!body.classList.contains('overview'));
-addEventListener('keydown',e=>{const k=e.key;
+function closeVid(){const p=document.querySelector('.vid-stage');if(!p)return;const v=p.querySelector('video');v.pause();v.removeAttribute('src');v.load();p.hidden=true;document.body.classList.remove('playing')}document.querySelectorAll('.vid-btn').forEach(b=>b.addEventListener('click',()=>{const p=document.querySelector('.vid-stage');const v=p.querySelector('video');v.src=b.dataset.src;p.hidden=false;document.body.classList.add('playing');v.play()}));document.querySelector('.vid-x').addEventListener('click',closeVid);addEventListener('keydown',e=>{if(document.body.classList.contains('playing')){if(e.key==='Escape')closeVid();e.preventDefault();return}const k=e.key;
  if(k==='n'||k==='N'){body.classList.toggle('notes');return}
  if(k==='b'||k==='B'||k==='.'){body.classList.toggle('blank');return}
  if(body.classList.contains('blank'))return;
